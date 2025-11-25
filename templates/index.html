@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block title %}Selamat Datang — Absen Shalat{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="container hero-content">
+        <div class="hero-container">
+            <center>
+                <h1 class="hero-title">
+                    <span class="highlight">Selamat Datang di Aplikasi<br></span>
+                    <span class="highlight">Absen Shalat</span>
+                </h1>
+
+                <p class="hero-text">
+                    Aplikasi untuk memudahkan guru mengelola kehadiran shalat murid,
+                    dan wali dapat memantau hasil absensi dengan mudah.
+                </p>
+            </center>
+
+            <div class="hero-buttons button-group">
+                <a href="{{ url_for('login')}}" class="btn-main">
+                    <i class="fas fa-right-to-bracket"></i> Login Guru
+                </a>
+
+                <a href="{{ url_for('wali')}}" class="btn-main" >
+                    <i class="fas fa-right-to-bracket"></i> Masuk sebagai Wali
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ========== 3 KONTENER FITUR + ANIMASI SCROLL ========== -->
+<section class=" mb-5">
+    <div class="container">
+        <div class="row g-4">
+
+            <!-- 1. Sederhana -->
+            <div class="col-md-4" data-aos="zoom-in-up" data-aos-duration="700">
+                <div class="feature-box">
+                    <i class="fas fa-leaf feature-icon"></i>
+                    <div class="feature-title">Sederhana</div>
+                    <div class="feature-text">
+                        Aplikasi mudah digunakan oleh guru dan wali murid.
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. Islami -->
+            <div class="col-md-4" data-aos="zoom-in-up" data-aos-duration="900">
+                <div class="feature-box">
+                    <i class="fas fa-mosque feature-icon"></i>
+                    <div class="feature-title">Islami</div>
+                    <div class="feature-text">
+                        Dibuat untuk mendukung pembiasaan ibadah shalat.
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. Amanah -->
+            <div class="col-md-4" data-aos="zoom-in-up" data-aos-duration="1100">
+                <div class="feature-box">
+                    <i class="fas fa-shield-alt feature-icon"></i>
+                    <div class="feature-title">Amanah</div>
+                    <div class="feature-text">
+                        Data absensi aman dan dapat dipertanggungjawabkan.
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- ========== INIT AOS ========== -->
+
+
+{% endblock %}

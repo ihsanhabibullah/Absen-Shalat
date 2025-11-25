@@ -1,0 +1,36 @@
+{% extends 'base_admin.html' %}
+{% block content %}
+<div class="container py-5">
+    <h3 class="fw-bold mb-4 text-primary">Kelola Data Kelas</h3>
+    <a href="{{url_for('create_kelas')}}" class="btn btn-success mb-4 rounded-pill px-4">+ Tambah Kelas </a>
+    <div class="card p-4">
+      <table class="table table-hover align-middle mb-0" id="tabelKelas">
+        <thead class="table-primary">
+          <tr>
+            <th>No</th>
+            <th>kelas</th>
+            <th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody>
+            {% for item in data %}
+          <tr>
+            <td>{{loop.index}}</td>
+            <td>{{item.kode_kelas}}</td>
+            <td>
+              <a href="{{url_for('edit_kelas', id =item.id_kelas)}}"><button class="btn btn-warning btn-sm rounded-pill"><i class="fas fa-edit"> </i>Edit</button></a> 
+              <a href="{{url_for('hapus_kelas',id=item.id_kelas)}}" class="btn btn-danger btn-sm rounded-pill" type="submit"><i class="fas fa-trash"></i> Hapus </a>
+              <a href="{{url_for('lihat_murid',id=item.id_kelas)}}" class="btn btn-success btn-sm rounded-pill" type="submit"><i class="fas fa-magnifying-glass"></i> Lihat Murid </a>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+{% endblock %}
+{% block script %}
+  <script>
+let table=new DataTable('#tabelKelas')
+  </script>
+  {% endblock %}

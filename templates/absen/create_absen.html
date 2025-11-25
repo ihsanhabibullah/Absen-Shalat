@@ -1,0 +1,33 @@
+{% extends 'base_admin.html'%}
+{% block content %}
+<div class="container py-5">
+    <h3 class="fw-bold mb-4 text-primary">Tambah Data Absen</h3>
+    <div class="row">
+        <div class="col-lg-6 col-md-8 col-sm-12 mx-auto">
+    <div class="card p-4">
+<form action="{{url_for('create_absen')}}" method="post">
+            <div class="form-floating mb-3">
+                <input type="text" class="form-control" id="nama_absen" placeholder="Masukan Nama Absen" name="nama_absen" required>
+                <label for="nama_pemilu"></i>Nama Absen</label>
+            </div>
+            <div class="form-floating mb-3">
+                <input type="date" class="form-control" id="tanggal" name="tanggal" required>
+                <label for="tanggal"></i>Tanggal</label>
+            </div>
+            <select class="form-select" aria-label="Default select example" name="id_kelas" id="id_kelas">
+                <option selected>Nama kelas</option>
+                {% for item in data %}
+                <option value="{{item.id_kelas}}">{{item.kode_kelas}}</option>
+                {% endfor %}
+            </select>
+            
+            <button type="submit" class="btn mt-5 btn-primary">
+                <div style=" justify-content: end;"><i class="fa-solid fa-save"></i> simpan</div>
+            </button>
+            </div>
+      </table>
+    </div>
+</div>
+</form>
+  </div>
+{% endblock %}

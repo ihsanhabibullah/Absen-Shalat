@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Login Guru{% endblock %}
+{% block content %} 
+
+<div class="d-flex align-items-center justify-content-center hero-content ">
+
+  <div class="card shadow p-5" style="max-width: 400px; width: 100%;">
+    <div class=" mb-4 mx-auto d-flex align-items-center justify-content-center flex-wrap">
+      <div class="art-circle">🕌</div>
+      <h4 class="fw-bold text-my mt-5">Login Guru</h4>
+    </div>
+    {% if error %}
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+  <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+  {{ error }}
+</div>
+    {% endif %}
+    <form action="{{url_for('login')}}" method="POST"> 
+      <div class="mb-3">
+        <label class="form-label">Username</label>
+        <input type="text" name="username" id="username" class="form-control form-control-lg" placeholder="Masukkan username">
+      </div>
+      <div class="mb-4">
+        <label class="form-label">Password</label>
+        <input type="password" name="password" id="password" class="form-control form-control-lg" placeholder="Masukkan password">
+      </div>
+      <button type="submit" class="btn btn-primary w-100 py-2 rounded-pill"><i class="fas fa-right-to-bracket"></i> Login</button>
+    </form>
+    
+</div>
+
+{% endblock %}

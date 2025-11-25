@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{% block title %}Absen Shalat{% endblock %}</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+  <!-- DataTables -->
+  <link rel="stylesheet" href="https://cdn.datatables.net/2.3.4/css/dataTables.dataTables.min.css">
+  <!-- Styles -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- AOS ANIMATION -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+  <meta name="theme-color" content="#0E4839">
+</head>
+<body>
+
+  <!-- NAVBAR MODERN -->
+  <header class="site-header-modern shadow-sm">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-glass fixed-top">
+      <div class="container">
+
+        <!-- Brand -->
+        <a class="navbar-brand d-flex align-items-center" href="{{ url_for('index') }}">
+          <span class="fs-3 me-2 navbar-circle-cream ">🕋</span>
+          <div>
+            <div class="fw-bold">Absen Shalat</div>
+            <small class="text-white">Sederhana • Islami • Amanah</small>
+          </div>
+        </a>
+
+        <!-- Toggler -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Menu -->
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+
+            <li class="nav-item">
+              <a class="nav-link {% if request.endpoint == 'index' %}active{% endif %}" 
+                href="{{ url_for('index') }}"> <i class="fas fa-house"></i>  Beranda</a>
+              
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link {% if request.endpoint == 'login' %}active{% endif %}" 
+              href="{{ url_for('login') }}"><i class="fas fa-person-chalkboard"></i>  Guru </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link {% if request.endpoint == 'wali' %}active{% endif %}" 
+                href="{{ url_for('wali') }}"><i class="fas fa-users"></i> Wali</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+  <!-- END NAVBAR -->
+
+
+  <!-- MAIN CONTENT -->
+  <main class="container pt-4">
+    {% block content %}{% endblock %}
+  </main>
+  <!-- END CONTENT -->
+
+
+  <!-- FOOTER -->
+  <footer class="site-footer text-center py-4 mt-5 ft-back">
+  <div class="container">
+    &copy; Absen Shalat Copyright 2026
+  </div>
+</footer>
+
+
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+  <script src="https://cdn.datatables.net/2.3.4/js/dataTables.min.js"></script>
+
+  {% block script %}{% endblock %}
+<script>
+    AOS.init({
+        once: true,  
+        offset: 120,  
+    });
+</script>
+</body>
+</html>
