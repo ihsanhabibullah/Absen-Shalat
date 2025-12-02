@@ -1,10 +1,10 @@
 {% extends 'base_admin.html'%}
 {% block content %}
-<div class="container py-5">
-    <h3 class="fw-bold mb-4 text-primary">Tambah voters</h3>
+<div class="container py-5 black-container">
+    <h3 class="fw-bold mb-4 title-orange">Edit Data Siswa</h3>
 <form action="{{url_for('edit_siswa', id=data.id_siswa)}}" method="post">
     <div class="card p-4">
-      <table class="table table-hover align-middle mb-0">
+      <table class="table table-hover align-middle mb-0" >
             <div class="form-floating mb-3">
                 <input type="text" class="form-control" id="nama" placeholder="masukkan nama" name="nama" required value="{{data.nama_siswa}}">
                 <label for="floatingInput"></i>Nama</label>
@@ -17,7 +17,7 @@
             </select>
             <label for="kode_kelas">kelas</label>
             </div>
-            <button type="submit" class="btn btn-primary">
+            <button type="submit" class="btn btn-success">
                 <div style="justify-content: end;"><i class="fa-solid fa-save"></i> simpan </div>
             
             </button>

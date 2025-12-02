@@ -1,35 +1,48 @@
-{% extends 'base_admin.html'%}
+{% extends 'base_admin.html' %}
 {% block content %}
 <div class="row py-5">
-    <div class="col-lg-12">
-        <h3 class="fw-bold mb-4 text-primary">Kelola Data Absen</h3>
-        <a href="{{url_for('create_absen')}}" class="btn btn-success mb-4 rounded-pill px-4">+ Tambah Absen</a>
+    <div class="col-lg-12 black-container">
 
-        <div class="card">
-            <table class="table table-hover align-middle mb-0" id="tabelAbsen">
-                <thead class="table-primary">
+        <h3 class="fw-bold mb-4 title-orange">Kelola Data Absen</h3>
+
+        <a href="{{url_for('create_absen')}}" 
+           class="btn btn-warning mb-4 rounded-pill px-4 fw-bold">
+           + Tambah Absen
+        </a>
+
+        <div class="card p-3 table-modern">
+            <table class="table align-middle mb-0" id="tabelAbsen">
+                <thead>
                     <tr>
-                        <th>No</th>
-                        <th>nama</th>
-                        <th>tanggal</th>
-                        <th>aksi</th>
+                        <th class="text-center">No</th>
+                        <th>Nama</th>
+                        <th>Tanggal</th>
+                        <th class="text-center">Aksi</th>
                     </tr>
                 </thead>
+
                 <tbody>
                     {% for item in data %}
                     <tr>
-                        <td>{{loop.index }}</td>
-                        <td>{{item.nama_absen }}</td>
-                        <td>{{item.tanggal_absen }}</td>
-                        <td>
-                            <A href="{{url_for('edit_absen', id=item.id_absen)}}" class="btn btn-sm btn-warning btn-sm rounded-pill"><i class="fas fa-edit"></i> Edit</A>
-                            <a href="{{url_for('hapus_absen',id=item.id_absen)}}" class="btn btn-danger btn-sm rounded-pill" type="submit" name="hapus"
-                                id="hapus"><i class="fas fa-trash"></i> hapus</a>
+                        <td class="text-center fw-semibold">{{ loop.index }}</td>
+                        <td class="fw-semibold">{{ item.nama_absen }}</td>
+                        <td>{{ item.tanggal_absen }}</td>
+
+                        <td class="text-center">
+                            <a href="{{ url_for('edit_absen', id=item.id_absen) }}" 
+                               class="btn btn-warning btn-sm rounded-pill px-3">
+                                <i class="fas fa-edit"></i> Edit
+                            </a>
+
+                            <a href="{{ url_for('hapus_absen', id=item.id_absen) }}" 
+                               class="btn btn-danger btn-sm rounded-pill px-3">
+                                <i class="fas fa-trash"></i> Hapus
                             </a>
                         </td>
                     </tr>
                     {% endfor %}
                 </tbody>
+
             </table>
         </div>
     </div>

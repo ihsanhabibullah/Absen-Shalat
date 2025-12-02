@@ -1,32 +1,64 @@
-{% extends 'base_admin.html'%}
+{% extends 'base_admin.html' %}
 {% block content %}
-<div class="container py-5">
-    <h3 class="fw-bold mb-4 text-primary">Tambah voters</h3>
-<form action="{{url_for('edit_absen', id=data.id_absen)}}" method="post">
-    <div class="card p-4">
-      <table class="table table-hover align-middle mb-0">
-            <div class="form-floating mb-3">
-                <input type="text" class="form-control" id="nama" placeholder="masukkan nama" name="nama" required value="{{data.nama_absen}}">
-                <label for="floatingInput"></i>Nama Absen</label>
+
+<div class="container py-5 black-container">
+
+    <h3 class="fw-bold mb-4 title-orange">Edit Data Absen</h3>
+
+    <form action="{{ url_for('edit_absen', id=data.id_absen) }}" method="post">
+
+        <div class="row">
+            <div class="col-lg-12 col-md-12 col-sm-12 mx-auto" style="max-width: 95%;">
+                <div class="card p-4 table-modern">
+
+                    <!-- FORM DI DALAM WRAPPER HITAM -->
+                    <div class="form-floating mb-3">
+                        <input type="text" 
+                               class="form-control" 
+                               id="nama" 
+                               placeholder="Masukkan Nama" 
+                               name="nama" 
+                               required 
+                               value="{{ data.nama_absen }}">
+                        <label for="nama">Nama Absen</label>
+                    </div>
+
+                    <div class="form-floating mb-3">
+                        <input type="date" 
+                               class="form-control" 
+                               id="tanggal" 
+                               name="tanggal" 
+                               required 
+                               value="{{ data.tanggal_absen }}">
+                        <label for="tanggal">Tanggal Absen</label>
+                    </div>
+
+                    <div class="form-floating mb-3">
+                        <select class="form-select" 
+                                id="id_kelas" 
+                                name="id_kelas">
+
+                            {% for item in data_kelas %}
+                            <option value="{{ item.id_kelas }}"
+                                {% if item.id_kelas == data.id_kelas %} selected {% endif %}>
+                                {{ item.kode_kelas }}
+                            </option>
+                            {% endfor %}
+                        </select>
+                        <label for="id_kelas">Kelas</label>
+                    </div>
+
+                    <button type="submit" class="btn btn-success w-100 mt-3">
+                        <i class="fa-solid fa-save"></i> Simpan
+                    </button>
+
+                </div>
+
             </div>
-            <div class="form-floating mb-3">
-                <input type="date" class="form-control" id="tanggal" name="tanggal" required value="{{data.tanggal_absen}}">
-                <label for="tanggal"></i>Tanggal Absen</label>
-            </div>
-            <div class="form-floating mb-3">
-                <select class="form-select" aria-label="Floating label" id="id_kelas" name="id_kelas">
-                {% for item in data_kelas %}
-                <option value="{{item.id_kelas}}" {% if item.id_kelas==data.id_kelas %} selected {% endif %}>{{item.kode_kelas}}</option>
-                {% endfor %}
-            </select>
-            <label for="kode_kelas">kelas</label>
-            </div>
-            <button type="submit" class="btn btn-primary">
-                <div style="justify-content: end;"><i class="fa-solid fa-save"></i> simpan</div>
-            </button>
-            </div>
-      </table>
-    </div>
-</form>
-  </div>
+        </div>
+
+    </form>
+
+</div>
+
 {% endblock %}

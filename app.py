@@ -39,10 +39,7 @@ def login():
             session['id_guru'] = akun['id_guru']
             session['nama_guru'] = akun['nama']
             return redirect(url_for('absen'))
-
-        flash("Username atau password salah", "danger")
         return redirect(url_for('login'))
-
     return render_template("login.html")
 
 #                       Membuat Akun ADMIN   ----------------------------------------------------

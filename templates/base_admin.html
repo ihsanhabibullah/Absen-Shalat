@@ -77,27 +77,34 @@
   </header>
   <!-- END NAVBAR -->
   <!-- MAIN CONTENT -->
-  <main class="container pt-4">
-    {% block content %}{% endblock %}
-  </main>
+<main class="flex-fill pt-4">
+    <div class="container">
+        {% block content %}{% endblock %}
+    </div>
+</main>
+
   <!-- END CONTENT -->
 
 
   <!-- FOOTER -->
   <footer class="site-footer text-center py-4 mt-5 ft-back">
-  <div class="container text-muted">
-    &copy; Absen Shalat — Dibuat Tanpa AI
+  <div class="container">
+    &copy; Absen Shalat Copyright 2026
   </div>
 </footer>
-
-
-
+<script>
+AOS.init({
+  once: true,  
+  offset: 120,  
+});
+</script>
   <!-- Scripts -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
   <script src="https://cdn.datatables.net/2.3.4/js/dataTables.min.js"></script>
 
   {% block script %}{% endblock %}
+  
 
 </body>
 </html>

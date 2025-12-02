@@ -6,7 +6,6 @@
   --max-width: 1100px;
   --glass: rgba(255,255,255,0.65);
 }
-
 *{box-sizing:border-box}
 html,body{height:100%}
 body{
@@ -18,9 +17,13 @@ body{
   -webkit-font-smoothing:antialiased;
   -moz-osx-font-smoothing:grayscale;
   line-height:1.45;
+  display: flex;
+    flex-direction: column;
+    min-height: 100vh;
 }
-
-
+main.flex-fill{
+  flex: 1 0 auto;
+}
 table>thead>tr>th{
   text-align: center !important;
 }
@@ -28,14 +31,12 @@ table>thead>tr>th{
 table>tbody>tr>td{
   text-align: center !important;
 }
-
 /* container */
 .container{
   width:90%;
   max-width:var(--max-width);
   margin:0 auto;
 }
-
 /* header */
 .site-header{
   background: linear-gradient(90deg, rgba(14,72,57,0.98), rgba(14,72,57,0.9));
@@ -66,7 +67,6 @@ table>tbody>tr>td{
 }
 .brand-title{font-weight:700}
 .brand-sub{font-size:12px;opacity:0.9}
-
 /* nav */
 .top-nav a{
   color: rgba(255,255,255,0.9);
@@ -74,7 +74,6 @@ table>tbody>tr>td{
   text-decoration:none;
   font-weight:600;
 }
-
 /* hero */
 .hero{padding:48px 0 68px 0;}
 .hero-inner{
@@ -89,7 +88,6 @@ table>tbody>tr>td{
   color:var(--green);
 }
 .lead{color:#14483f; opacity:0.95; margin-top:8px}
-
 /* choices */
 .choices{margin-top:22px; display:flex; gap:20px; align-items:flex-start; flex-wrap:wrap}
 
@@ -120,7 +118,7 @@ table>tbody>tr>td{
   border-radius: var(--radius);
   padding:16px;
   box-shadow: 0 10px 30px rgba(10,10,10,0.06);
- 
+
 }
 .wali-card h3{margin:0 0 6px 0;color:var(--green)}
 .wali-form .form-row{display:flex; gap:8px}
@@ -137,7 +135,6 @@ table>tbody>tr>td{
   font-size: 30px;
   color : #0E4839;
 }
-
 /* right pattern / illustration */
 .hero-right .pattern-box{
   border-radius:16px;
@@ -179,11 +176,11 @@ table>tbody>tr>td{
 
     max-width: 1100px;
     width: 90%;
-    margin: 0 auto;       /* ❤️ MENENGAHKAN SEMUA ELEMEN */
+    margin: 0 auto;       
 }
 
     .hero-art {
-        order: -1;   /* ⬅️ MEMINDAHKAN MASJID KE ATAS */
+        order: -1;   
         margin-bottom: 30px;
     }
 
@@ -207,6 +204,18 @@ table>tbody>tr>td{
         border-radius: 12px;
         backdrop-filter: blur(4px); /* efek kaca */
         max-width: 800px;
+        margin: auto;
+        text-align: center;
+    }
+.hero-content {
+        position: relative;
+        z-index: 2;
+        background: rgba(0, 0, 0, 0.35);  /* 🟧 Ini kontainer transparan */
+        padding:150px;
+        border-radius: 25px;
+        backdrop-filter: blur(4px); /* efek kaca */
+        max-width: 1000px;
+        max-height: 1000px;
         margin: auto;
         text-align: center;
     }
@@ -278,7 +287,6 @@ table>tbody>tr>td{
     background: #0E4839;
     color: #FDFCE7;
 }
-
 /* ART / RIGHT SIDE */
 
 .hero-art {
@@ -336,11 +344,12 @@ table>tbody>tr>td{
 
 /* Navbar glass effect penyesuaian */
 .bg-glass {
-    background: rgba(14, 72, 57, 0.88) !important;
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
+    background: #0E4839 !important;   /* warna solid, tidak transparan */
+    backdrop-filter: none !important; /* hilangkan blur */
+    -webkit-backdrop-filter: none !important;
     border-bottom: 1px solid rgba(255,255,255,0.12);
 }
+
 
 /* Jarak konten dari navbar (karena fixed-top) */
 body {
@@ -387,7 +396,6 @@ body {
 
 /* RESPONSIVE NAVBAR */
 @media (max-width: 991px) {
-
     .navbar-collapse {
         background: rgba(14,72,57,0.95);
         backdrop-filter: blur(10px);
@@ -494,7 +502,44 @@ html {
     }
 
 .ft-back {
+  width: 100%;            /* FULL WIDTH ke ujung layar */
   background-color: #000;   
-  color: #fff;              
-  padding: 20px 0;          
+  color: #ffffff;
+  padding: 20px 0;     
+  text-align: center;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
 }
+
+/* --- STYLE TABEL MODERN --- */
+    .table-modern {
+        border-radius: 12px;
+        overflow: hidden;
+        background: white;
+        box-shadow: 0 4px 18px rgba(0,0,0,0.12);
+    }
+    .table-modern thead {
+        background: linear-gradient(90deg, #ff9100, #ffca28);
+        color: white;
+        font-weight: bold;
+    }
+    .table-modern tbody tr {
+        transition: 0.2s ease;
+    }
+    .table-modern tbody tr:hover {
+        background: #fff7e6;
+        transform: scale(1.01);
+    }
+
+    /* --- CONTAINER HITAM --- */
+    .black-container {
+        background: #0d0d0d;
+        padding: 35px;
+        border-radius: 16px;
+        box-shadow: 0 0 20px rgba(255,153,0,0.2);
+    }
+
+    /* JUDUL WARNA ORANYE */
+    .title-orange {
+        color: #ffb347 !important;
+        text-shadow: 0px 0px 8px rgba(255,174,0,0.5);
+    }
